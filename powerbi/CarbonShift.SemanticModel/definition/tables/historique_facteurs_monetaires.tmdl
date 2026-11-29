@@ -1,0 +1,31 @@
+table historique_facteurs_monetaires
+	lineageTag: b36c87db-e0af-493d-9a16-490ee182f378
+
+	column id_facteur
+		dataType: string
+		lineageTag: 60504aff-fa2b-40df-afaa-b84733118359
+		summarizeBy: none
+		sourceColumn: id_facteur
+
+	column categorie_naf
+		dataType: string
+		lineageTag: 1a20fd64-13b3-45f9-b4c4-060cd26854f4
+		summarizeBy: none
+		sourceColumn: categorie_naf
+
+	column annee_ref_euro
+		dataType: int64
+		lineageTag: 60c40351-7200-40e4-a23f-90015ce88831
+		summarizeBy: none
+		sourceColumn: annee_ref_euro
+
+	column fe_kgco2e_par_keur
+		dataType: double
+		lineageTag: bbed74fc-0d66-4d03-ae73-949f11322397
+		summarizeBy: sum
+		sourceColumn: fe_kgco2e_par_keur
+
+	partition historique_facteurs_monetaires = m
+		mode: import
+		source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\facteurs\historique_facteurs_monetaires.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"id_facteur", type text}, {"categorie_naf", type text}, {"annee_ref_euro", Int64.Type}, {"fe_kgco2e_par_keur", type number}}, "en-US"), R = T in R
+

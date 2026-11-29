@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a18f8401de0b4f114dc3",
+  "position": {
+    "x": 30,
+    "y": 180,
+    "z": 2000,
+    "height": 150,
+    "width": 600,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "Émissions monétaires - version facteurs (tCO2e)"
+                }
+              },
+              "queryRef": "fait_achats.Émissions monétaires - version facteurs (tCO2e)",
+              "nativeQueryRef": "Émissions monétaires - version facteurs (tCO2e)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Émissions monétaires avec la version choisie (tCO2e)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

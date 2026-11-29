@@ -1,0 +1,14 @@
+table 'Version facteurs'
+	lineageTag: 630e7d5f-e785-4ac2-ba24-7a875d8b250c
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 0266a464-c96a-4375-a313-7bfba1e922ce
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Version facteurs' = calculated
+		mode: import
+		source = GENERATESERIES(2019, 2023, 1)
+

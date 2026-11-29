@@ -1,0 +1,218 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d35a425c1a1a385de824",
+  "position": {
+    "x": 750,
+    "y": 300,
+    "z": 7000,
+    "height": 760,
+    "width": 1140,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "id_achat"
+                }
+              },
+              "queryRef": "fait_achats.id_achat",
+              "nativeQueryRef": "id_achat"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "date_commande"
+                }
+              },
+              "queryRef": "fait_achats.date_commande",
+              "nativeQueryRef": "date_commande"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_entites"
+                    }
+                  },
+                  "Property": "entite"
+                }
+              },
+              "queryRef": "dim_entites.entite",
+              "nativeQueryRef": "entite"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_categories_achats"
+                    }
+                  },
+                  "Property": "categorie_achat"
+                }
+              },
+              "queryRef": "dim_categories_achats.categorie_achat",
+              "nativeQueryRef": "categorie_achat"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "montant_eur_ht"
+                }
+              },
+              "queryRef": "fait_achats.montant_eur_ht",
+              "nativeQueryRef": "montant_eur_ht"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "statut_qualite"
+                }
+              },
+              "queryRef": "fait_achats.statut_qualite",
+              "nativeQueryRef": "statut_qualite"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Registre des achats'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0a2768183a4a1685f9c3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fait_achats"
+              }
+            },
+            "Property": "id_achat"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9b14560a3f918c65c0ba",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fait_achats"
+              }
+            },
+            "Property": "date_commande"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f07d789238dfd1c9e1d7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_entites"
+              }
+            },
+            "Property": "entite"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ae3d55d73078e4d78281",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_categories_achats"
+              }
+            },
+            "Property": "categorie_achat"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e157505ef23798e18fd7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fait_achats"
+              }
+            },
+            "Property": "montant_eur_ht"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "104832ba17944f7c1eda",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fait_achats"
+              }
+            },
+            "Property": "statut_qualite"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

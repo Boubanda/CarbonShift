@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6e4dd97ae31eca59f55f",
+  "position": {
+    "x": 970,
+    "y": 130,
+    "z": 3000,
+    "height": 150,
+    "width": 450,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "Taux de fiabilité des données"
+                }
+              },
+              "queryRef": "fait_achats.Taux de fiabilité des données",
+              "nativeQueryRef": "Taux de fiabilité des données"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Taux de fiabilité'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

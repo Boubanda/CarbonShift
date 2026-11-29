@@ -1,0 +1,61 @@
+table facteurs_physiques
+	lineageTag: f61f21a5-a6fd-40ba-9d37-78a70e07cac7
+
+	column id_facteur
+		dataType: string
+		lineageTag: 126be3a6-3eab-4ab6-99d0-a85eb4e37684
+		summarizeBy: none
+		sourceColumn: id_facteur
+
+	column id_ademe
+		dataType: int64
+		lineageTag: 37d10242-afb4-435a-9241-f5c661f15842
+		summarizeBy: none
+		sourceColumn: id_ademe
+
+	column libelle
+		dataType: string
+		lineageTag: 0d2d3504-de65-4788-ace8-005a2cfb18e6
+		summarizeBy: none
+		sourceColumn: libelle
+
+	column attribut
+		dataType: string
+		lineageTag: 0313c282-1a9d-4de2-afb0-811cbd462671
+		summarizeBy: none
+		sourceColumn: attribut
+
+	column unite_ademe
+		dataType: string
+		lineageTag: 1e32e0b5-2f8c-49a5-925f-6461ff6f5266
+		summarizeBy: none
+		sourceColumn: unite_ademe
+
+	column fe_kgco2e_par_unite
+		dataType: double
+		lineageTag: 5776db96-3a49-42fa-83c3-8b7b87dfa908
+		summarizeBy: sum
+		sourceColumn: fe_kgco2e_par_unite
+
+	column incertitude_pct
+		dataType: double
+		lineageTag: e75c3002-aa22-4646-adad-4a2a781d104f
+		summarizeBy: sum
+		sourceColumn: incertitude_pct
+
+	column unite_activite
+		dataType: string
+		lineageTag: cfb1d9ec-fe01-434a-81ec-6138c8c0e0ed
+		summarizeBy: none
+		sourceColumn: unite_activite
+
+	column source
+		dataType: string
+		lineageTag: b103c05e-deee-4a3d-b021-9ff97ba22670
+		summarizeBy: none
+		sourceColumn: source
+
+	partition facteurs_physiques = m
+		mode: import
+		source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\facteurs\facteurs_physiques.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"id_facteur", type text}, {"id_ademe", Int64.Type}, {"libelle", type text}, {"attribut", type text}, {"unite_ademe", type text}, {"fe_kgco2e_par_unite", type number}, {"incertitude_pct", type number}, {"unite_activite", type text}, {"source", type text}}, "en-US"), R = T in R
+

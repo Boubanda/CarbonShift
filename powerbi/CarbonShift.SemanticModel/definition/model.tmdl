@@ -1,0 +1,29 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DaxQueryView_Desktop","DevMode"]
+
+annotation PBI_QueryOrder = ["fait_achats","dim_entites","dim_fournisseurs","dim_categories_achats","facteurs_monetaires","historique_facteurs_monetaires","facteurs_physiques"]
+
+ref table fait_achats
+ref table dim_entites
+ref table dim_fournisseurs
+ref table dim_categories_achats
+ref table facteurs_monetaires
+ref table historique_facteurs_monetaires
+ref table facteurs_physiques
+ref table 'Scénario méthode'
+ref table 'Version facteurs'
+ref table DateTableTemplate_8cc91ba2-a2ec-4a05-a09b-19f092674d9b
+ref table LocalDateTable_ea8d1248-8785-43fb-8815-434b7fd9b1dc
+
+ref cultureInfo fr-FR
+

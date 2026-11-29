@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ac3ec97e74deb56f1531",
+  "position": {
+    "x": 30,
+    "y": 350,
+    "z": 6000,
+    "height": 710,
+    "width": 1100,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_categories_achats"
+                    }
+                  },
+                  "Property": "categorie_achat"
+                }
+              },
+              "queryRef": "dim_categories_achats.categorie_achat",
+              "nativeQueryRef": "categorie_achat",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "Émissions monétaires - périmètre couvert (tCO2e)"
+                }
+              },
+              "queryRef": "fait_achats.Émissions monétaires - périmètre couvert (tCO2e)",
+              "nativeQueryRef": "Émissions monétaires - périmètre couvert (tCO2e)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "Émissions physiques - périmètre couvert (tCO2e)"
+                }
+              },
+              "queryRef": "fait_achats.Émissions physiques - périmètre couvert (tCO2e)",
+              "nativeQueryRef": "Émissions physiques - périmètre couvert (tCO2e)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fait_achats"
+                  }
+                },
+                "Property": "Émissions physiques - périmètre couvert (tCO2e)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Achats avec quantités connues : monétaire vs physique (tCO2e)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

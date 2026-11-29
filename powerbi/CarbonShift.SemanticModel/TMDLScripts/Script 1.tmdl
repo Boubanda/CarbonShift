@@ -1,0 +1,381 @@
+createOrReplace
+
+	table fait_achats
+		measure 'Montant total (€)' = SUM(fait_achats[montant_eur_ht])
+			formatString: #,##0
+			displayFolder: 1. Achats & qualité
+
+		measure 'Montant fiabilisé (€)' = SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK"), fait_achats[montant_eur_ht])
+			formatString: #,##0
+			displayFolder: 1. Achats & qualité
+
+		measure 'Nb lignes' = COUNTROWS(fait_achats)
+			formatString: #,##0
+			displayFolder: 1. Achats & qualité
+
+		measure 'Nb anomalies' = COUNTROWS(FILTER(fait_achats, fait_achats[statut_qualite] <> "OK"))+0
+			formatString: #,##0
+			displayFolder: 1. Achats & qualité
+
+		measure 'Taux de fiabilité des données' = DIVIDE(COUNTROWS(FILTER(fait_achats, fait_achats[statut_qualite] = "OK")), COUNTROWS(fait_achats))
+			formatString: 0.0%
+			displayFolder: 1. Achats & qualité
+
+		measure 'Part des achats en données physiques' = DIVIDE(SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK" && NOT ISBLANK(fait_achats[quantite])), fait_achats[montant_eur_ht]), [Montant fiabilisé (€)])
+			formatString: 0.0%
+			displayFolder: 1. Achats & qualité
+
+		measure 'Émissions monétaires (tCO2e)' = SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK"), fait_achats[montant_eur_ht] / 1000 * RELATED(facteurs_monetaires[fe_kgco2e_par_keur]) / 1000)
+			formatString: #,##0
+			displayFolder: 2. Émissions
+
+		measure 'Émissions hybrides (tCO2e)' = SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK"), IF(NOT ISBLANK(fait_achats[quantite]) && NOT ISBLANK(RELATED(facteurs_physiques[fe_kgco2e_par_unite])), fait_achats[quantite] * RELATED(facteurs_physiques[fe_kgco2e_par_unite]) / 1000, fait_achats[montant_eur_ht] / 1000 * RELATED(facteurs_monetaires[fe_kgco2e_par_keur]) / 1000))
+			formatString: #,##0
+			displayFolder: 2. Émissions
+
+		measure 'Émissions physiques - périmètre couvert (tCO2e)' = SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK" && NOT ISBLANK(fait_achats[quantite])), fait_achats[quantite] * RELATED(facteurs_physiques[fe_kgco2e_par_unite]) / 1000)
+			formatString: #,##0
+			displayFolder: 2. Émissions
+
+		measure 'Émissions monétaires - périmètre couvert (tCO2e)' = SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK" && NOT ISBLANK(fait_achats[quantite])), fait_achats[montant_eur_ht] / 1000 * RELATED(facteurs_monetaires[fe_kgco2e_par_keur]) / 1000)
+			formatString: #,##0
+			displayFolder: 2. Émissions
+
+		measure 'Écart physique vs monétaire (%)' = DIVIDE([Émissions physiques - périmètre couvert (tCO2e)] - [Émissions monétaires - périmètre couvert (tCO2e)], [Émissions monétaires - périmètre couvert (tCO2e)])
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 2. Émissions
+
+		measure 'Intensité carbone (kgCO2e/k€)' = DIVIDE([Émissions hybrides (tCO2e)] * 1000, [Montant fiabilisé (€)] / 1000)
+			formatString: #,##0
+			displayFolder: 2. Émissions
+
+		measure 'Incertitude pondérée (%)' = DIVIDE(SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK"), IF(NOT ISBLANK(fait_achats[quantite]) && NOT ISBLANK(RELATED(facteurs_physiques[fe_kgco2e_par_unite])), fait_achats[quantite] * RELATED(facteurs_physiques[fe_kgco2e_par_unite]) / 1000 * RELATED(facteurs_physiques[incertitude_pct]), fait_achats[montant_eur_ht] / 1000 * RELATED(facteurs_monetaires[fe_kgco2e_par_keur]) / 1000 * RELATED(facteurs_monetaires[incertitude_pct]))), [Émissions hybrides (tCO2e)]) / 100
+			formatString: 0.0%
+			displayFolder: 2. Émissions
+
+		measure 'Émissions (scénario)' = SWITCH(SELECTEDVALUE('Scénario méthode'[Méthode], "Hybride"), "Monétaire", [Émissions monétaires (tCO2e)], "Hybride", [Émissions hybrides (tCO2e)])
+			formatString: #,##0
+			displayFolder: 3. Scénarios
+
+		measure 'Émissions monétaires - version facteurs (tCO2e)' = VAR an = SELECTEDVALUE('Version facteurs'[Année], 2023) RETURN SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK"), fait_achats[montant_eur_ht] / 1000 * LOOKUPVALUE(historique_facteurs_monetaires[fe_kgco2e_par_keur], historique_facteurs_monetaires[id_facteur], RELATED(dim_categories_achats[id_facteur_monetaire]), historique_facteurs_monetaires[annee_ref_euro], an) / 1000)
+			formatString: #,##0
+			displayFolder: 3. Scénarios
+
+		measure 'Écart vs facteurs 2023 (%)' = DIVIDE([Émissions monétaires - version facteurs (tCO2e)] - [Émissions monétaires (tCO2e)], [Émissions monétaires (tCO2e)])
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 3. Scénarios
+
+		column id_achat
+			dataType: string
+			summarizeBy: none
+			sourceColumn: id_achat
+
+		column date_commande
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: date_commande
+
+		column id_entite
+			dataType: string
+			summarizeBy: none
+			sourceColumn: id_entite
+
+		column id_fournisseur
+			dataType: string
+			summarizeBy: none
+			sourceColumn: id_fournisseur
+
+		column code_categorie
+			dataType: string
+			summarizeBy: none
+			sourceColumn: code_categorie
+
+		column montant_eur_ht
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: montant_eur_ht
+
+		column quantite
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: quantite
+
+		column unite
+			dataType: string
+			summarizeBy: none
+			sourceColumn: unite
+
+		column statut_qualite
+			dataType: string
+			summarizeBy: none
+			sourceColumn: statut_qualite
+
+		partition fait_achats = m
+			mode: import
+			source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\achats\fait_achats.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"id_achat", type text}, {"date_commande", type date}, {"id_entite", type text}, {"id_fournisseur", type text}, {"code_categorie", type text}, {"montant_eur_ht", type number}, {"quantite", type number}, {"unite", type text}}, "en-US"), R = Table.AddColumn(T, "statut_qualite", each if [code_categorie] = null or [code_categorie] = "" then "Catégorie manquante" else if [montant_eur_ht] < 0 then "Montant négatif" else if [montant_eur_ht] > 2000000 then "Montant aberrant (> 2 M€)" else "OK", type text) in R
+
+	table dim_entites
+		column id_entite
+			dataType: string
+			summarizeBy: none
+			sourceColumn: id_entite
+
+		column entite
+			dataType: string
+			summarizeBy: none
+			sourceColumn: entite
+
+		column pays
+			dataType: string
+			summarizeBy: none
+			sourceColumn: pays
+
+		column metier
+			dataType: string
+			summarizeBy: none
+			sourceColumn: metier
+
+		partition dim_entites = m
+			mode: import
+			source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\achats\dim_entites.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"id_entite", type text}, {"entite", type text}, {"pays", type text}, {"metier", type text}}, "en-US"), R = T in R
+
+	table dim_fournisseurs
+		column id_fournisseur
+			dataType: string
+			summarizeBy: none
+			sourceColumn: id_fournisseur
+
+		column fournisseur
+			dataType: string
+			summarizeBy: none
+			sourceColumn: fournisseur
+
+		column pays_fournisseur
+			dataType: string
+			summarizeBy: none
+			sourceColumn: pays_fournisseur
+
+		column code_categorie
+			dataType: string
+			summarizeBy: none
+			sourceColumn: code_categorie
+
+		partition dim_fournisseurs = m
+			mode: import
+			source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\achats\dim_fournisseurs.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"id_fournisseur", type text}, {"fournisseur", type text}, {"pays_fournisseur", type text}, {"code_categorie", type text}}, "en-US"), R = T in R
+
+	table dim_categories_achats
+		column code_categorie
+			dataType: string
+			summarizeBy: none
+			sourceColumn: code_categorie
+
+		column categorie_achat
+			dataType: string
+			summarizeBy: none
+			sourceColumn: categorie_achat
+
+		column id_facteur_monetaire
+			dataType: string
+			summarizeBy: none
+			sourceColumn: id_facteur_monetaire
+
+		column id_facteur_physique
+			dataType: string
+			summarizeBy: none
+			sourceColumn: id_facteur_physique
+
+		column prix_unitaire_hyp_eur
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: prix_unitaire_hyp_eur
+
+		column scope
+			dataType: string
+			summarizeBy: none
+			sourceColumn: scope
+
+		column categorie_ghg
+			dataType: string
+			summarizeBy: none
+			sourceColumn: categorie_ghg
+
+		partition dim_categories_achats = m
+			mode: import
+			source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\achats\dim_categories_achats.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"code_categorie", type text}, {"categorie_achat", type text}, {"id_facteur_monetaire", type text}, {"id_facteur_physique", type text}, {"prix_unitaire_hyp_eur", type number}, {"scope", type text}, {"categorie_ghg", type text}}, "en-US"), R = T in R
+
+	table facteurs_monetaires
+		column id_facteur
+			dataType: string
+			summarizeBy: none
+			sourceColumn: id_facteur
+
+		column id_ademe
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: id_ademe
+
+		column categorie_naf
+			dataType: string
+			summarizeBy: none
+			sourceColumn: categorie_naf
+
+		column type_achat
+			dataType: string
+			summarizeBy: none
+			sourceColumn: type_achat
+
+		column unite
+			dataType: string
+			summarizeBy: none
+			sourceColumn: unite
+
+		column fe_kgco2e_par_keur
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: fe_kgco2e_par_keur
+
+		column incertitude_pct
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: incertitude_pct
+
+		column annee_ref_euro
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: annee_ref_euro
+
+		column source
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source
+
+		partition facteurs_monetaires = m
+			mode: import
+			source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\facteurs\facteurs_monetaires.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"id_facteur", type text}, {"id_ademe", Int64.Type}, {"categorie_naf", type text}, {"type_achat", type text}, {"unite", type text}, {"fe_kgco2e_par_keur", type number}, {"incertitude_pct", type number}, {"annee_ref_euro", Int64.Type}, {"source", type text}}, "en-US"), R = T in R
+
+	table historique_facteurs_monetaires
+		column id_facteur
+			dataType: string
+			summarizeBy: none
+			sourceColumn: id_facteur
+
+		column categorie_naf
+			dataType: string
+			summarizeBy: none
+			sourceColumn: categorie_naf
+
+		column annee_ref_euro
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: annee_ref_euro
+
+		column fe_kgco2e_par_keur
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: fe_kgco2e_par_keur
+
+		partition historique_facteurs_monetaires = m
+			mode: import
+			source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\facteurs\historique_facteurs_monetaires.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"id_facteur", type text}, {"categorie_naf", type text}, {"annee_ref_euro", Int64.Type}, {"fe_kgco2e_par_keur", type number}}, "en-US"), R = T in R
+
+	table facteurs_physiques
+		column id_facteur
+			dataType: string
+			summarizeBy: none
+			sourceColumn: id_facteur
+
+		column id_ademe
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: id_ademe
+
+		column libelle
+			dataType: string
+			summarizeBy: none
+			sourceColumn: libelle
+
+		column attribut
+			dataType: string
+			summarizeBy: none
+			sourceColumn: attribut
+
+		column unite_ademe
+			dataType: string
+			summarizeBy: none
+			sourceColumn: unite_ademe
+
+		column fe_kgco2e_par_unite
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: fe_kgco2e_par_unite
+
+		column incertitude_pct
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: incertitude_pct
+
+		column unite_activite
+			dataType: string
+			summarizeBy: none
+			sourceColumn: unite_activite
+
+		column source
+			dataType: string
+			summarizeBy: none
+			sourceColumn: source
+
+		partition facteurs_physiques = m
+			mode: import
+			source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\facteurs\facteurs_physiques.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"id_facteur", type text}, {"id_ademe", Int64.Type}, {"libelle", type text}, {"attribut", type text}, {"unite_ademe", type text}, {"fe_kgco2e_par_unite", type number}, {"incertitude_pct", type number}, {"unite_activite", type text}, {"source", type text}}, "en-US"), R = T in R
+
+	table 'Scénario méthode'
+		column Méthode
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Méthode]
+			sortByColumn: Ordre
+
+		column Ordre
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: [Ordre]
+
+		partition 'Scénario méthode' = calculated
+			mode: import
+			source = DATATABLE("Méthode", STRING, "Ordre", INTEGER, {{"Monétaire", 1}, {"Hybride", 2}})
+
+	table 'Version facteurs'
+		column Année
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: [Value]
+			formatString: 0
+
+		partition 'Version facteurs' = calculated
+			mode: import
+			source = GENERATESERIES(2019, 2023, 1)
+
+	relationship r_achats_entites
+		fromColumn: fait_achats.id_entite
+		toColumn: dim_entites.id_entite
+
+	relationship r_achats_fournisseurs
+		fromColumn: fait_achats.id_fournisseur
+		toColumn: dim_fournisseurs.id_fournisseur
+
+	relationship r_achats_categories
+		fromColumn: fait_achats.code_categorie
+		toColumn: dim_categories_achats.code_categorie
+
+	relationship r_categories_fe_monetaires
+		fromColumn: dim_categories_achats.id_facteur_monetaire
+		toColumn: facteurs_monetaires.id_facteur
+
+	relationship r_categories_fe_physiques
+		fromColumn: dim_categories_achats.id_facteur_physique
+		toColumn: facteurs_physiques.id_facteur
+
+	relationship r_historique_fe_monetaires
+		fromColumn: historique_facteurs_monetaires.id_facteur
+		toColumn: facteurs_monetaires.id_facteur

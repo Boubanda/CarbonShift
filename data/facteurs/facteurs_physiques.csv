@@ -1,0 +1,19 @@
+id_facteur;id_ademe;libelle;attribut;unite_ademe;fe_kgco2e_par_unite;incertitude_pct;unite_activite;source
+P001;26729;Acier ou fer blanc;neuf;kgCO2e/tonne;2211;10;tonne;Base Carbone ADEME V23.6
+P002;26730;Acier ou fer blanc;recyclé;kgCO2e/tonne;938;10;tonne;Base Carbone ADEME V23.6
+P003;26731;Aluminium;neuf;kgCO2e/tonne;7803;30;tonne;Base Carbone ADEME V23.6
+P004;26732;Aluminium;recyclé;kgCO2e/tonne;562;30;tonne;Base Carbone ADEME V23.6
+P005;26733;Cuivre;neuf;kgCO2e/tonne;1445;50;tonne;Base Carbone ADEME V23.6
+P006;26734;Cuivre;recyclé;kgCO2e/tonne;1304;50;tonne;Base Carbone ADEME V23.6
+P007;20719;Béton;C25/30 CEM II;kgCO2e/tonne;88;20;tonne;Base Carbone ADEME V23.6
+P008;20722;Béton armé;;kgCO2e/tonne;155;20;tonne;Base Carbone ADEME V23.6
+P009;20723;Ciment Portland;;kgCO2e/tonne;866;20;tonne;Base Carbone ADEME V23.6
+P010;20834;Plastique PVC;neuf;kgCO2e/tonne;1870;20;tonne;Base Carbone ADEME V23.6
+P011;26739;Pâte à papier;neuf;kgCO2e/tonne;297;20;tonne;Base Carbone ADEME V23.6
+P012;27002;Ordinateur portable;;kgCO2e/unité;156;50;unité;Base Carbone ADEME V23.6
+P013;25774;Gazole B30;;kgCO2e/litre;2.64;10;litre;Base Carbone ADEME V23.6
+P014;15312;Gaz naturel;;kgCO2e/kWh PCS;0.213;5;kWh PCS;Base Carbone ADEME V23.6
+P015;43642;Electricité France continentale;2024 - mix moyen;kgCO2e/kWh;0.0519;10;kWh;Base Carbone ADEME V23.6
+P016;43273;Electricité France continentale;2023 - mix moyen;kgCO2e/kWh;0.058;10;kWh;Base Carbone ADEME V23.6
+P017;43643;Fret routier articulé 34-40 t;Diesel B7;kgCO2e/t.km;0.0875;70;t.km;Base Carbone ADEME V23.6
+P018;43669;Fret aérien cargo >100 t;1000-2000 km, sans traînées;kgCO2e/t.km;1.58;10;t.km;Base Carbone ADEME V23.6

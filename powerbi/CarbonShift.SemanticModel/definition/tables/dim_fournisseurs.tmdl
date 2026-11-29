@@ -1,0 +1,31 @@
+table dim_fournisseurs
+	lineageTag: 78e4a016-1126-4659-add4-f968f4a3c932
+
+	column id_fournisseur
+		dataType: string
+		lineageTag: 7bed02b5-a258-48cd-9e2d-9d8652011a74
+		summarizeBy: none
+		sourceColumn: id_fournisseur
+
+	column fournisseur
+		dataType: string
+		lineageTag: a51d1c09-1a01-4efe-a4cf-f3ec908ab072
+		summarizeBy: none
+		sourceColumn: fournisseur
+
+	column pays_fournisseur
+		dataType: string
+		lineageTag: 17c34978-238c-4304-bb3a-ba40e5fb7f48
+		summarizeBy: none
+		sourceColumn: pays_fournisseur
+
+	column code_categorie
+		dataType: string
+		lineageTag: efe70fc3-3033-46fd-bd61-cbbcd11b94b5
+		summarizeBy: none
+		sourceColumn: code_categorie
+
+	partition dim_fournisseurs = m
+		mode: import
+		source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\achats\dim_fournisseurs.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"id_fournisseur", type text}, {"fournisseur", type text}, {"pays_fournisseur", type text}, {"code_categorie", type text}}, "en-US"), R = T in R
+

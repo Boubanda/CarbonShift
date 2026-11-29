@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 622.78961924034127,
+            "y": 95.0881190019154
+          },
+          "nodeIndex": "dim_categories_achats",
+          "nodeLineageTag": "c3f86902-49d0-4389-bd75-c80246b651de",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 58.537822416059612,
+            "y": 2.2801461536914758
+          },
+          "nodeIndex": "dim_entites",
+          "nodeLineageTag": "23c2cf5e-4be6-43d7-beeb-7a3691d36ed9",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 447.91790238759381
+          },
+          "nodeIndex": "dim_fournisseurs",
+          "nodeLineageTag": "78e4a016-1126-4659-add4-f968f4a3c932",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1193.7172826332426,
+            "y": -50
+          },
+          "nodeIndex": "facteurs_monetaires",
+          "nodeLineageTag": "e0a49205-0f4a-4696-aa18-eaecbac7d149",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 733.967636202333,
+            "y": 396.52617649784042
+          },
+          "nodeIndex": "facteurs_physiques",
+          "nodeLineageTag": "f61f21a5-a6fd-40ba-9d37-78a70e07cac7",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.04681601327781,
+            "y": 231.32859597136587
+          },
+          "nodeIndex": "fait_achats",
+          "nodeLineageTag": "40ece9fd-6d57-4116-a4e6-7873543e4b7a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 907.26084486824527,
+            "y": 15.856652499478514
+          },
+          "nodeIndex": "historique_facteurs_monetaires",
+          "nodeLineageTag": "b36c87db-e0af-493d-9a16-490ee182f378",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1427.7172826332426,
+            "y": 307.26308824892021
+          },
+          "nodeIndex": "Scénario méthode",
+          "nodeLineageTag": "e7ff6f86-278d-417f-9570-0bec14da8adc",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1711.7172826332426,
+            "y": 271.26308824892021
+          },
+          "nodeIndex": "Version facteurs",
+          "nodeLineageTag": "630e7d5f-e785-4ac2-ba24-7a875d8b250c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 31.863081771035677,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

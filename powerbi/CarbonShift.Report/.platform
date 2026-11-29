@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CarbonShift"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "df4059b6-1def-4375-b326-c953a71ad4e0"
+  }
+}

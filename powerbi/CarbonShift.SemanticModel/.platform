@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CarbonShift"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "eb2e0597-c8a7-4b10-9dea-41a4812cd7c5"
+  }
+}

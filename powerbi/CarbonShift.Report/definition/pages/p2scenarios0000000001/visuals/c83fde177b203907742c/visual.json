@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c83fde177b203907742c",
+  "position": {
+    "x": 1400,
+    "y": 20,
+    "z": 1000,
+    "height": 140,
+    "width": 490,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Scénario méthode"
+                    }
+                  },
+                  "Property": "Méthode"
+                }
+              },
+              "queryRef": "Scénario méthode.Méthode",
+              "nativeQueryRef": "Méthode",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Méthode de calcul'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+EVALUATE
+ROW(
+    "Anomalies", [Nb anomalies],
+    "Fiabilite", [Taux de fiabilité des données],
+    "Montant fiabilise", [Montant fiabilisé (€)],
+    "Em monetaires", [Émissions monétaires (tCO2e)],
+    "Em hybrides", [Émissions hybrides (tCO2e)],
+    "Phy couvert", [Émissions physiques - périmètre couvert (tCO2e)],
+    "Mon couvert", [Émissions monétaires - périmètre couvert (tCO2e)],
+    "Ecart", [Écart physique vs monétaire (%)],
+    "Incertitude", [Incertitude pondérée (%)],
+    "Intensite", [Intensité carbone (kgCO2e/k€)],
+    "Version 2019", CALCULATE([Émissions monétaires - version facteurs (tCO2e)], 'Version facteurs'[Année] = 2019),
+    "Version 2023", CALCULATE([Émissions monétaires - version facteurs (tCO2e)], 'Version facteurs'[Année] = 2023)
+)

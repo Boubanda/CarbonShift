@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "423282cdd88126637679",
+  "position": {
+    "x": 30,
+    "y": 130,
+    "z": 2000,
+    "height": 150,
+    "width": 360,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "Montant fiabilisé (€)"
+                }
+              },
+              "queryRef": "fait_achats.Montant fiabilisé (€)",
+              "nativeQueryRef": "Montant fiabilisé (€)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Achats fiabilisés (€ HT)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

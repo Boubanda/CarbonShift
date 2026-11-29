@@ -1,0 +1,61 @@
+table facteurs_monetaires
+	lineageTag: e0a49205-0f4a-4696-aa18-eaecbac7d149
+
+	column id_facteur
+		dataType: string
+		lineageTag: 38894cf4-9632-4a4f-b65e-09787d872249
+		summarizeBy: none
+		sourceColumn: id_facteur
+
+	column id_ademe
+		dataType: int64
+		lineageTag: 28347cc6-4cdb-4497-b7b8-a74da06492d9
+		summarizeBy: none
+		sourceColumn: id_ademe
+
+	column categorie_naf
+		dataType: string
+		lineageTag: 47b7f30d-e6cd-450f-bb61-a63432c07957
+		summarizeBy: none
+		sourceColumn: categorie_naf
+
+	column type_achat
+		dataType: string
+		lineageTag: 8b955080-2f20-498f-b6a9-49d93ec74816
+		summarizeBy: none
+		sourceColumn: type_achat
+
+	column unite
+		dataType: string
+		lineageTag: ad70c9e6-3562-4d68-af76-655f57280659
+		summarizeBy: none
+		sourceColumn: unite
+
+	column fe_kgco2e_par_keur
+		dataType: double
+		lineageTag: d471b147-d888-40bc-a867-ec7f7a223477
+		summarizeBy: sum
+		sourceColumn: fe_kgco2e_par_keur
+
+	column incertitude_pct
+		dataType: double
+		lineageTag: 38e15fd8-ecf2-4ab8-92dc-bfc771749842
+		summarizeBy: sum
+		sourceColumn: incertitude_pct
+
+	column annee_ref_euro
+		dataType: int64
+		lineageTag: 1ec8b054-c221-4db6-abdd-596e88e362e7
+		summarizeBy: none
+		sourceColumn: annee_ref_euro
+
+	column source
+		dataType: string
+		lineageTag: 7348e40e-2772-49e4-8b84-f50d8d257699
+		summarizeBy: none
+		sourceColumn: source
+
+	partition facteurs_monetaires = m
+		mode: import
+		source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\facteurs\facteurs_monetaires.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"id_facteur", type text}, {"id_ademe", Int64.Type}, {"categorie_naf", type text}, {"type_achat", type text}, {"unite", type text}, {"fe_kgco2e_par_keur", type number}, {"incertitude_pct", type number}, {"annee_ref_euro", Int64.Type}, {"source", type text}}, "en-US"), R = T in R
+

@@ -1,0 +1,20 @@
+code_categorie;categorie_achat;id_facteur_monetaire;id_facteur_physique;prix_unitaire_hyp_eur;scope;categorie_ghg
+C01;Acier de structure;M027;P001;900;Scope 3;3.1 Achats de biens et services
+C02;Aluminium (lignes, profilés);M027;P003;2600;Scope 3;3.1 Achats de biens et services
+C03;Câbles et conducteurs cuivre;M026;P005;9500;Scope 3;3.1 Achats de biens et services
+C04;Béton prêt à l'emploi;M006;P007;110;Scope 3;3.1 Achats de biens et services
+C05;Ciment;M006;P009;130;Scope 3;3.1 Achats de biens et services
+C06;Gaines et tubes PVC;M024;P010;1600;Scope 3;3.1 Achats de biens et services
+C07;Postes informatiques;M025;P012;1200;Scope 3;3.2 Biens immobilisés
+C08;Machines et équipements industriels;M016;;;Scope 3;3.1 Achats de biens et services
+C09;Travaux de construction et génie civil;M013;;;Scope 3;3.1 Achats de biens et services
+C10;Maintenance et réparation d'équipements;M041;;;Scope 3;3.1 Achats de biens et services
+C11;Ingénierie et contrôle technique;M034;;;Scope 3;3.1 Achats de biens et services
+C12;Prestations informatiques et conseil IT;M030;;;Scope 3;3.1 Achats de biens et services
+C13;Conseil, juridique, audit;M049;;;Scope 3;3.1 Achats de biens et services
+C14;Produits chimiques industriels;M019;;;Scope 3;3.1 Achats de biens et services
+C15;Fret routier;M055;P017;0.12;Scope 3;3.4 Transport amont
+C16;Fret aérien;M054;P018;2.4;Scope 3;3.4 Transport amont
+C17;Restauration et hébergement;M035;;;Scope 3;3.1 Achats de biens et services
+C18;Télécommunications;M044;;;Scope 3;3.1 Achats de biens et services
+C19;Papier et fournitures imprimées;M018;P011;1100;Scope 3;3.1 Achats de biens et services

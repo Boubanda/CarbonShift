@@ -1,0 +1,149 @@
+table fait_achats
+	lineageTag: 40ece9fd-6d57-4116-a4e6-7873543e4b7a
+
+	measure 'Montant total (€)' = SUM(fait_achats[montant_eur_ht])
+		formatString: #,##0
+		displayFolder: 1. Achats & qualité
+		lineageTag: ae9b8cd9-dffa-4980-b207-f7685aa0579e
+
+	measure 'Montant fiabilisé (€)' = SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK"), fait_achats[montant_eur_ht])
+		formatString: #,##0
+		displayFolder: 1. Achats & qualité
+		lineageTag: 98cb7a93-e7de-4d4e-afe2-439bd3b79fb0
+
+	measure 'Nb lignes' = COUNTROWS(fait_achats)
+		formatString: #,##0
+		displayFolder: 1. Achats & qualité
+		lineageTag: 56ddaab5-2582-435d-882e-30e707963afc
+
+	measure 'Nb anomalies' = COUNTROWS(FILTER(fait_achats, fait_achats[statut_qualite] <> "OK"))+0
+		formatString: #,##0
+		displayFolder: 1. Achats & qualité
+		lineageTag: 5fa7d2b7-e051-4368-8137-a4edb53774cc
+
+	measure 'Taux de fiabilité des données' = DIVIDE(COUNTROWS(FILTER(fait_achats, fait_achats[statut_qualite] = "OK")), COUNTROWS(fait_achats))
+		formatString: 0.0%
+		displayFolder: 1. Achats & qualité
+		lineageTag: 5b11c798-5dbc-4e0d-90f3-ca54cdf6ffce
+
+	measure 'Part des achats en données physiques' = DIVIDE(SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK" && NOT ISBLANK(fait_achats[quantite])), fait_achats[montant_eur_ht]), [Montant fiabilisé (€)])
+		formatString: 0.0%
+		displayFolder: 1. Achats & qualité
+		lineageTag: 17a84cf4-7e16-4e77-9430-73a83c0897e0
+
+	measure 'Émissions monétaires (tCO2e)' = SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK"), fait_achats[montant_eur_ht] / 1000 * RELATED(facteurs_monetaires[fe_kgco2e_par_keur]) / 1000)
+		formatString: #,##0
+		displayFolder: 2. Émissions
+		lineageTag: f8f984cd-873f-4ce5-b8d5-3a309529dcce
+
+	measure 'Émissions hybrides (tCO2e)' = SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK"), IF(NOT ISBLANK(fait_achats[quantite]) && NOT ISBLANK(RELATED(facteurs_physiques[fe_kgco2e_par_unite])), fait_achats[quantite] * RELATED(facteurs_physiques[fe_kgco2e_par_unite]) / 1000, fait_achats[montant_eur_ht] / 1000 * RELATED(facteurs_monetaires[fe_kgco2e_par_keur]) / 1000))
+		formatString: #,##0
+		displayFolder: 2. Émissions
+		lineageTag: 35c11b6c-a58f-41e3-bfc0-a4e4fc07909e
+
+	measure 'Émissions physiques - périmètre couvert (tCO2e)' = SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK" && NOT ISBLANK(fait_achats[quantite])), fait_achats[quantite] * RELATED(facteurs_physiques[fe_kgco2e_par_unite]) / 1000)
+		formatString: #,##0
+		displayFolder: 2. Émissions
+		lineageTag: a7a7611b-9668-4d7b-b4e2-00b1bb6897da
+
+	measure 'Émissions monétaires - périmètre couvert (tCO2e)' = SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK" && NOT ISBLANK(fait_achats[quantite])), fait_achats[montant_eur_ht] / 1000 * RELATED(facteurs_monetaires[fe_kgco2e_par_keur]) / 1000)
+		formatString: #,##0
+		displayFolder: 2. Émissions
+		lineageTag: adeba041-72c2-43c7-9033-5e541c79b287
+
+	measure 'Écart physique vs monétaire (%)' = DIVIDE([Émissions physiques - périmètre couvert (tCO2e)] - [Émissions monétaires - périmètre couvert (tCO2e)], [Émissions monétaires - périmètre couvert (tCO2e)])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2. Émissions
+		lineageTag: 235594de-25dc-4525-bcf0-addb0a50d7f0
+
+	measure 'Intensité carbone (kgCO2e/k€)' = DIVIDE([Émissions hybrides (tCO2e)] * 1000, [Montant fiabilisé (€)] / 1000)
+		formatString: #,##0
+		displayFolder: 2. Émissions
+		lineageTag: f0d61620-f78e-4f7a-8d4f-105eaca25b99
+
+	measure 'Incertitude pondérée (%)' = DIVIDE(SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK"), IF(NOT ISBLANK(fait_achats[quantite]) && NOT ISBLANK(RELATED(facteurs_physiques[fe_kgco2e_par_unite])), fait_achats[quantite] * RELATED(facteurs_physiques[fe_kgco2e_par_unite]) / 1000 * RELATED(facteurs_physiques[incertitude_pct]), fait_achats[montant_eur_ht] / 1000 * RELATED(facteurs_monetaires[fe_kgco2e_par_keur]) / 1000 * RELATED(facteurs_monetaires[incertitude_pct]))), [Émissions hybrides (tCO2e)]) / 100
+		formatString: 0.0%
+		displayFolder: 2. Émissions
+		lineageTag: 5e8c9d48-0eb1-4a10-b648-ad0ea2e1cc24
+
+	measure 'Émissions (scénario)' = SWITCH(SELECTEDVALUE('Scénario méthode'[Méthode], "Hybride"), "Monétaire", [Émissions monétaires (tCO2e)], "Hybride", [Émissions hybrides (tCO2e)])
+		formatString: #,##0
+		displayFolder: 3. Scénarios
+		lineageTag: 353ba3aa-46e6-4819-af53-f98992061d16
+
+	measure 'Émissions monétaires - version facteurs (tCO2e)' = VAR an = SELECTEDVALUE('Version facteurs'[Année], 2023) RETURN SUMX(FILTER(fait_achats, fait_achats[statut_qualite] = "OK"), fait_achats[montant_eur_ht] / 1000 * LOOKUPVALUE(historique_facteurs_monetaires[fe_kgco2e_par_keur], historique_facteurs_monetaires[id_facteur], RELATED(dim_categories_achats[id_facteur_monetaire]), historique_facteurs_monetaires[annee_ref_euro], an) / 1000)
+		formatString: #,##0
+		displayFolder: 3. Scénarios
+		lineageTag: 33c98d2f-9195-40c3-8326-83fa0c20085f
+
+	measure 'Écart vs facteurs 2023 (%)' = DIVIDE([Émissions monétaires - version facteurs (tCO2e)] - [Émissions monétaires (tCO2e)], [Émissions monétaires (tCO2e)])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3. Scénarios
+		lineageTag: c8959e53-6dc9-49fd-9647-a314d884cd89
+
+	column id_achat
+		dataType: string
+		lineageTag: 956b4eb5-20ae-4d38-81db-be552313f89c
+		summarizeBy: none
+		sourceColumn: id_achat
+
+	column date_commande
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1f10d14e-ac0b-44ac-9b1b-bfbad4e0e1d6
+		summarizeBy: none
+		sourceColumn: date_commande
+
+		variation Variation
+			isDefault
+			relationship: 48c4a357-c05b-4b43-bc01-c1ce2130ab5d
+			defaultHierarchy: LocalDateTable_ea8d1248-8785-43fb-8815-434b7fd9b1dc.'Hiérarchie de dates'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_entite
+		dataType: string
+		lineageTag: bd25c28c-368e-47d6-8b03-33c39192c323
+		summarizeBy: none
+		sourceColumn: id_entite
+
+	column id_fournisseur
+		dataType: string
+		lineageTag: 3ad83d8d-7814-44a9-94cd-d332135369f3
+		summarizeBy: none
+		sourceColumn: id_fournisseur
+
+	column code_categorie
+		dataType: string
+		lineageTag: c85adf31-1263-4d23-a8d3-e4273ddd98ad
+		summarizeBy: none
+		sourceColumn: code_categorie
+
+	column montant_eur_ht
+		dataType: double
+		lineageTag: 857df163-4105-4988-86b2-e5b9ba98e3a1
+		summarizeBy: sum
+		sourceColumn: montant_eur_ht
+
+	column quantite
+		dataType: double
+		lineageTag: 4037d02f-6e9c-43d0-bf4c-68c634ac8a0e
+		summarizeBy: sum
+		sourceColumn: quantite
+
+	column unite
+		dataType: string
+		lineageTag: b3c0f920-82eb-4491-9149-bb317789843d
+		summarizeBy: none
+		sourceColumn: unite
+
+	column statut_qualite
+		dataType: string
+		lineageTag: 2ab20f76-bb52-412b-ad1a-3917f805ae7e
+		summarizeBy: none
+		sourceColumn: statut_qualite
+
+	partition fait_achats = m
+		mode: import
+		source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\achats\fait_achats.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"id_achat", type text}, {"date_commande", type date}, {"id_entite", type text}, {"id_fournisseur", type text}, {"code_categorie", type text}, {"montant_eur_ht", type number}, {"quantite", type number}, {"unite", type text}}, "en-US"), R = Table.AddColumn(T, "statut_qualite", each if [code_categorie] = null or [code_categorie] = "" then "Catégorie manquante" else if [montant_eur_ht] < 0 then "Montant négatif" else if [montant_eur_ht] > 2000000 then "Montant aberrant (> 2 M€)" else "OK", type text) in R
+

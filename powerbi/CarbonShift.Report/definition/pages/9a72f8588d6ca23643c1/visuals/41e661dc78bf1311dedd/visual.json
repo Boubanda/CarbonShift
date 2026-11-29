@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "41e661dc78bf1311dedd",
+  "position": {
+    "x": 990,
+    "y": 690,
+    "z": 9000,
+    "height": 370,
+    "width": 900,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_categories_achats"
+                    }
+                  },
+                  "Property": "categorie_ghg"
+                }
+              },
+              "queryRef": "dim_categories_achats.categorie_ghg",
+              "nativeQueryRef": "categorie_ghg",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "Émissions hybrides (tCO2e)"
+                }
+              },
+              "queryRef": "fait_achats.Émissions hybrides (tCO2e)",
+              "nativeQueryRef": "Émissions hybrides (tCO2e)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Répartition par catégorie GHG Protocol'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "55ccf8a312fb23890d4d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_categories_achats"
+              }
+            },
+            "Property": "categorie_ghg"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8d23bcf96f3060d3f251",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fait_achats"
+              }
+            },
+            "Property": "Émissions hybrides (tCO2e)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

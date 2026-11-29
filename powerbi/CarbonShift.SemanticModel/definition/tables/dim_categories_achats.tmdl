@@ -1,0 +1,49 @@
+table dim_categories_achats
+	lineageTag: c3f86902-49d0-4389-bd75-c80246b651de
+
+	column code_categorie
+		dataType: string
+		lineageTag: ac13f8a8-81df-4d68-bbc1-2eda1ce3d666
+		summarizeBy: none
+		sourceColumn: code_categorie
+
+	column categorie_achat
+		dataType: string
+		lineageTag: 1288d025-fd33-4d67-bc93-8dec51a0364a
+		summarizeBy: none
+		sourceColumn: categorie_achat
+
+	column id_facteur_monetaire
+		dataType: string
+		lineageTag: 76829729-53ee-4e03-819e-8554b8e31382
+		summarizeBy: none
+		sourceColumn: id_facteur_monetaire
+
+	column id_facteur_physique
+		dataType: string
+		lineageTag: 4063eda0-d4f7-4486-9219-c53d0a00d44f
+		summarizeBy: none
+		sourceColumn: id_facteur_physique
+
+	column prix_unitaire_hyp_eur
+		dataType: double
+		lineageTag: 6760f916-545a-4bcd-bfe3-0770982b3763
+		summarizeBy: sum
+		sourceColumn: prix_unitaire_hyp_eur
+
+	column scope
+		dataType: string
+		lineageTag: f78399a2-f225-4163-8364-2a9d5bc42c25
+		summarizeBy: none
+		sourceColumn: scope
+
+	column categorie_ghg
+		dataType: string
+		lineageTag: 45439518-6848-48e3-ba6d-3beb608e2631
+		summarizeBy: none
+		sourceColumn: categorie_ghg
+
+	partition dim_categories_achats = m
+		mode: import
+		source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\achats\dim_categories_achats.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"code_categorie", type text}, {"categorie_achat", type text}, {"id_facteur_monetaire", type text}, {"id_facteur_physique", type text}, {"prix_unitaire_hyp_eur", type number}, {"scope", type text}, {"categorie_ghg", type text}}, "en-US"), R = T in R
+

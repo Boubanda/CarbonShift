@@ -1,0 +1,31 @@
+table dim_entites
+	lineageTag: 23c2cf5e-4be6-43d7-beeb-7a3691d36ed9
+
+	column id_entite
+		dataType: string
+		lineageTag: 38b86212-8d3c-4b92-8792-b23718f097aa
+		summarizeBy: none
+		sourceColumn: id_entite
+
+	column entite
+		dataType: string
+		lineageTag: 5469ecc1-c944-4280-9ccc-17616e4f10f8
+		summarizeBy: none
+		sourceColumn: entite
+
+	column pays
+		dataType: string
+		lineageTag: bcc081fb-0619-46d0-a232-d1b9a9c75a48
+		summarizeBy: none
+		sourceColumn: pays
+
+	column metier
+		dataType: string
+		lineageTag: e24bce41-2a4c-4ce9-87fb-80fe8e7408ca
+		summarizeBy: none
+		sourceColumn: metier
+
+	partition dim_entites = m
+		mode: import
+		source = let Source = Csv.Document(File.Contents("C:\Users\Utilisateur\Documents\CarbonShift\data\achats\dim_entites.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), T = Table.TransformColumnTypes(H, {{"id_entite", type text}, {"entite", type text}, {"pays", type text}, {"metier", type text}}, "en-US"), R = T in R
+

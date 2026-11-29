@@ -1,0 +1,20 @@
+table 'Scénario méthode'
+	lineageTag: e7ff6f86-278d-417f-9570-0bec14da8adc
+
+	column Méthode
+		dataType: string
+		lineageTag: acf6c9d4-d980-4096-8f05-509cbc265c81
+		summarizeBy: none
+		sourceColumn: [Méthode]
+		sortByColumn: Ordre
+
+	column Ordre
+		dataType: int64
+		lineageTag: 97fc0c9c-2b14-4b3a-b482-1a7135fdebd7
+		summarizeBy: none
+		sourceColumn: [Ordre]
+
+	partition 'Scénario méthode' = calculated
+		mode: import
+		source = DATATABLE("Méthode", STRING, "Ordre", INTEGER, {{"Monétaire", 1}, {"Hybride", 2}})
+

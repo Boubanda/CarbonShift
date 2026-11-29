@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fac628754f01ad23b936",
+  "position": {
+    "x": 1150,
+    "y": 350,
+    "z": 7000,
+    "height": 710,
+    "width": 740,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_categories_achats"
+                    }
+                  },
+                  "Property": "categorie_achat"
+                }
+              },
+              "queryRef": "dim_categories_achats.categorie_achat",
+              "nativeQueryRef": "categorie_achat"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_categories_achats"
+                    }
+                  },
+                  "Property": "prix_unitaire_hyp_eur"
+                }
+              },
+              "queryRef": "dim_categories_achats.prix_unitaire_hyp_eur",
+              "nativeQueryRef": "prix_unitaire_hyp_eur"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "Émissions monétaires - périmètre couvert (tCO2e)"
+                }
+              },
+              "queryRef": "fait_achats.Émissions monétaires - périmètre couvert (tCO2e)",
+              "nativeQueryRef": "Émissions monétaires - périmètre couvert (tCO2e)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "Émissions physiques - périmètre couvert (tCO2e)"
+                }
+              },
+              "queryRef": "fait_achats.Émissions physiques - périmètre couvert (tCO2e)",
+              "nativeQueryRef": "Émissions physiques - périmètre couvert (tCO2e)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "Écart physique vs monétaire (%)"
+                }
+              },
+              "queryRef": "fait_achats.Écart physique vs monétaire (%)",
+              "nativeQueryRef": "Écart physique vs monétaire (%)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Détail par catégorie'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2022d85357358ba87359",
+  "position": {
+    "x": 1440,
+    "y": 130,
+    "z": 4000,
+    "height": 150,
+    "width": 450,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "Part des achats en données physiques"
+                }
+              },
+              "queryRef": "fait_achats.Part des achats en données physiques",
+              "nativeQueryRef": "Part des achats en données physiques"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Part des achats en données physiques'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

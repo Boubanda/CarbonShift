@@ -1,0 +1,57 @@
+id_facteur;id_ademe;categorie_naf;type_achat;unite;fe_kgco2e_par_keur;incertitude_pct;annee_ref_euro;source
+M001;43515;Agences de voyage, voyagistes, réservations;Services;kgCO2e/k€ HT;136;80;2023;Base Carbone ADEME V23.6
+M002;43460;Arts, spectacles, musées, bibliothèques / Jeux de hasard;Services;kgCO2e/k€ HT;104;80;2023;Base Carbone ADEME V23.6
+M003;43475;Assurance, réassurance, retraites (hors sécurité sociale);Services;kgCO2e/k€ HT;77;80;2023;Base Carbone ADEME V23.6
+M004;43300;Autres matériels de transport;Biens;kgCO2e/k€ HT;239;80;2023;Base Carbone ADEME V23.6
+M005;43365;Autres produits manufacturés;Biens;kgCO2e/k€ HT;231;80;2023;Base Carbone ADEME V23.6
+M006;43305;Autres produits minéraux non métalliques;Biens;kgCO2e/k€ HT;844;80;2023;Base Carbone ADEME V23.6
+M007;43310;Autres services personnels;Services;kgCO2e/k€ HT;157;80;2023;Base Carbone ADEME V23.6
+M008;43315;Autres services spécialisés, scientifiques et techniques;Services;kgCO2e/k€ HT;110;80;2023;Base Carbone ADEME V23.6
+M009;43325;Bois, liège (hors meubles) / Vannerie, sparterie;Biens;kgCO2e/k€ HT;205;80;2023;Base Carbone ADEME V23.6
+M010;43375;Cinéma, TV, musique, enregistrement / Programmation, diffusion;Biens;kgCO2e/k€ HT;156;80;2023;Base Carbone ADEME V23.6
+M011;43330;Commerce de détail (hors automobiles et motocycles);Services;kgCO2e/k€ HT;110;80;2023;Base Carbone ADEME V23.6
+M012;43335;Commerce de gros (hors automobiles et motocycles);Services;kgCO2e/k€ HT;146;80;2023;Base Carbone ADEME V23.6
+M013;43340;Constructions et travaux de construction;Services;kgCO2e/k€ HT;245;80;2023;Base Carbone ADEME V23.6
+M014;43345;Edition;Services;kgCO2e/k€ HT;96;80;2023;Base Carbone ADEME V23.6
+M015;43350;Entreposage et services auxiliaires des transports;Services;kgCO2e/k€ HT;147;80;2023;Base Carbone ADEME V23.6
+M016;43355;Machines et équipements;Biens;kgCO2e/k€ HT;273;80;2023;Base Carbone ADEME V23.6
+M017;43360;Meubles;Biens;kgCO2e/k€ HT;231;80;2023;Base Carbone ADEME V23.6
+M018;43370;Papier et carton;Biens;kgCO2e/k€ HT;357;80;2023;Base Carbone ADEME V23.6
+M019;43380;Produits chimiques;Biens;kgCO2e/k€ HT;603;80;2023;Base Carbone ADEME V23.6
+M020;43395;Produits de l'agriculture et de la chasse;Biens;kgCO2e/k€ HT;1208;80;2023;Base Carbone ADEME V23.6
+M021;43405;Produits textiles, habillement, cuir;Biens;kgCO2e/k€ HT;271;80;2023;Base Carbone ADEME V23.6
+M022;43385;Produits de la pêche et de l'aquaculture;Biens;kgCO2e/k€ HT;693;80;2023;Base Carbone ADEME V23.6
+M023;43410;Produits des industries alimentaires, boissons, tabac;Biens;kgCO2e/k€ HT;540;80;2023;Base Carbone ADEME V23.6
+M024;43415;Produits en caoutchouc et en plastique;Biens;kgCO2e/k€ HT;312;80;2023;Base Carbone ADEME V23.6
+M025;43420;Produits informatiques, électroniques et optiques;Biens;kgCO2e/k€ HT;216;80;2023;Base Carbone ADEME V23.6
+M026;43425;Produits métalliques (hors machines et équipements);Biens;kgCO2e/k€ HT;317;80;2023;Base Carbone ADEME V23.6
+M027;43430;Produits métallurgiques;Biens;kgCO2e/k€ HT;990;80;2023;Base Carbone ADEME V23.6
+M028;43435;Produits pharmaceutiques;Biens;kgCO2e/k€ HT;194;80;2023;Base Carbone ADEME V23.6
+M029;43440;Produits sylvicoles et services annexes;Biens;kgCO2e/k€ HT;205;80;2023;Base Carbone ADEME V23.6
+M030;43445;Programmation, conseil IT / Services d'information;Services;kgCO2e/k€ HT;75;80;2023;Base Carbone ADEME V23.6
+M031;43400;Services annexes à l'agriculture et à la chasse;Services;kgCO2e/k€ HT;1208;80;2023;Base Carbone ADEME V23.6
+M032;43455;Services auxiliaires aux services financiers et assurances;Services;kgCO2e/k€ HT;73;80;2023;Base Carbone ADEME V23.6
+M033;43465;Administration publique, défense, sécurité sociale;Services;kgCO2e/k€ HT;88;80;2023;Base Carbone ADEME V23.6
+M034;43470;Architecture, ingénierie, contrôle et analyses techniques;Services;kgCO2e/k€ HT;102;80;2023;Base Carbone ADEME V23.6
+M035;43525;Hébergement et restauration;Services;kgCO2e/k€ HT;250;80;2023;Base Carbone ADEME V23.6
+M036;43480;Enseignement;Services;kgCO2e/k€ HT;66;80;2023;Base Carbone ADEME V23.6
+M037;43485;Poste et courrier;Services;kgCO2e/k€ HT;112;80;2023;Base Carbone ADEME V23.6
+M038;43490;Publicité et études de marché;Services;kgCO2e/k€ HT;113;80;2023;Base Carbone ADEME V23.6
+M039;43495;Recherche et développement scientifique;Services;kgCO2e/k€ HT;78;80;2023;Base Carbone ADEME V23.6
+M040;43500;Réparation d'ordinateurs et de biens personnels;Services;kgCO2e/k€ HT;158;80;2023;Base Carbone ADEME V23.6
+M041;43450;Réparation et installation de machines et équipements;Services;kgCO2e/k€ HT;196;80;2023;Base Carbone ADEME V23.6
+M042;43505;Santé humaine;Services;kgCO2e/k€ HT;82;80;2023;Base Carbone ADEME V23.6
+M043;43390;Services de soutien à la pêche;Services;kgCO2e/k€ HT;693;80;2023;Base Carbone ADEME V23.6
+M044;43510;Télécommunications;Services;kgCO2e/k€ HT;136;80;2023;Base Carbone ADEME V23.6
+M045;43520;Ménages employeurs / biens auto-produits;Services;kgCO2e/k€ HT;6;80;2023;Base Carbone ADEME V23.6
+M046;43530;Services financiers (hors assurances);Services;kgCO2e/k€ HT;70;80;2023;Base Carbone ADEME V23.6
+M047;43535;Organisations associatives;Services;kgCO2e/k€ HT;92;80;2023;Base Carbone ADEME V23.6
+M048;43540;Services immobiliers;Services;kgCO2e/k€ HT;21;80;2023;Base Carbone ADEME V23.6
+M049;43545;Juridique, comptable, sièges sociaux, conseil de gestion;Services;kgCO2e/k€ HT;67;80;2023;Base Carbone ADEME V23.6
+M050;43550;Services liés à l'emploi;Services;kgCO2e/k€ HT;41;80;2023;Base Carbone ADEME V23.6
+M051;43555;Services sportifs, récréatifs et de loisirs;Services;kgCO2e/k€ HT;191;80;2023;Base Carbone ADEME V23.6
+M052;43320;Services vétérinaires;Services;kgCO2e/k€ HT;110;80;2023;Base Carbone ADEME V23.6
+M053;43560;Transport par eau;Services;kgCO2e/k€ HT;1247;80;2023;Base Carbone ADEME V23.6
+M054;43565;Transports aériens;Services;kgCO2e/k€ HT;914;80;2023;Base Carbone ADEME V23.6
+M055;43570;Transports terrestres et par conduites;Services;kgCO2e/k€ HT;319;80;2023;Base Carbone ADEME V23.6
+M056;43575;Travaux d'impression et de reproduction;Services;kgCO2e/k€ HT;210;80;2023;Base Carbone ADEME V23.6

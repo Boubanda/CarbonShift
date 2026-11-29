@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "aa8697bc8abeb477b1ff",
+  "position": {
+    "x": 1270,
+    "y": 180,
+    "z": 4000,
+    "height": 150,
+    "width": 620,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "Écart vs facteurs 2023 (%)"
+                }
+              },
+              "queryRef": "fait_achats.Écart vs facteurs 2023 (%)",
+              "nativeQueryRef": "Écart vs facteurs 2023 (%)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Écart vs facteurs 2023'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

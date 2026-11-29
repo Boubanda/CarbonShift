@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e0567c9f7ab1f17f6809",
+  "position": {
+    "x": 1440,
+    "y": 180,
+    "z": 5000,
+    "height": 150,
+    "width": 450,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_achats"
+                    }
+                  },
+                  "Property": "Écart physique vs monétaire (%)"
+                }
+              },
+              "queryRef": "fait_achats.Écart physique vs monétaire (%)",
+              "nativeQueryRef": "Écart physique vs monétaire (%)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Écart physique vs monétaire'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

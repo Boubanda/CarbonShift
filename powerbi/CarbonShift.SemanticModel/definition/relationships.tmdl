@@ -1,0 +1,29 @@
+relationship r_achats_entites
+	fromColumn: fait_achats.id_entite
+	toColumn: dim_entites.id_entite
+
+relationship r_achats_fournisseurs
+	fromColumn: fait_achats.id_fournisseur
+	toColumn: dim_fournisseurs.id_fournisseur
+
+relationship r_achats_categories
+	fromColumn: fait_achats.code_categorie
+	toColumn: dim_categories_achats.code_categorie
+
+relationship r_categories_fe_monetaires
+	fromColumn: dim_categories_achats.id_facteur_monetaire
+	toColumn: facteurs_monetaires.id_facteur
+
+relationship r_categories_fe_physiques
+	fromColumn: dim_categories_achats.id_facteur_physique
+	toColumn: facteurs_physiques.id_facteur
+
+relationship r_historique_fe_monetaires
+	fromColumn: historique_facteurs_monetaires.id_facteur
+	toColumn: facteurs_monetaires.id_facteur
+
+relationship 48c4a357-c05b-4b43-bc01-c1ce2130ab5d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fait_achats.date_commande
+	toColumn: LocalDateTable_ea8d1248-8785-43fb-8815-434b7fd9b1dc.Date
+

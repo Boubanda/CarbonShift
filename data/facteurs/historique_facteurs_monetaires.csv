@@ -1,0 +1,281 @@
+id_facteur;categorie_naf;annee_ref_euro;fe_kgco2e_par_keur
+M001;Agences de voyage, voyagistes, réservations;2019;166
+M001;Agences de voyage, voyagistes, réservations;2020;172
+M001;Agences de voyage, voyagistes, réservations;2021;155
+M001;Agences de voyage, voyagistes, réservations;2022;164
+M001;Agences de voyage, voyagistes, réservations;2023;136
+M002;Arts, spectacles, musées, bibliothèques / Jeux de hasard;2019;116
+M002;Arts, spectacles, musées, bibliothèques / Jeux de hasard;2020;103
+M002;Arts, spectacles, musées, bibliothèques / Jeux de hasard;2021;114
+M002;Arts, spectacles, musées, bibliothèques / Jeux de hasard;2022;114
+M002;Arts, spectacles, musées, bibliothèques / Jeux de hasard;2023;104
+M003;Assurance, réassurance, retraites (hors sécurité sociale);2019;89
+M003;Assurance, réassurance, retraites (hors sécurité sociale);2020;84
+M003;Assurance, réassurance, retraites (hors sécurité sociale);2021;85
+M003;Assurance, réassurance, retraites (hors sécurité sociale);2022;81
+M003;Assurance, réassurance, retraites (hors sécurité sociale);2023;77
+M004;Autres matériels de transport;2019;283
+M004;Autres matériels de transport;2020;281
+M004;Autres matériels de transport;2021;288
+M004;Autres matériels de transport;2022;258
+M004;Autres matériels de transport;2023;239
+M005;Autres produits manufacturés;2019;262
+M005;Autres produits manufacturés;2020;263
+M005;Autres produits manufacturés;2021;270
+M005;Autres produits manufacturés;2022;261
+M005;Autres produits manufacturés;2023;231
+M006;Autres produits minéraux non métalliques;2019;1150
+M006;Autres produits minéraux non métalliques;2020;1146
+M006;Autres produits minéraux non métalliques;2021;1138
+M006;Autres produits minéraux non métalliques;2022;997
+M006;Autres produits minéraux non métalliques;2023;844
+M007;Autres services personnels;2019;172
+M007;Autres services personnels;2020;180
+M007;Autres services personnels;2021;176
+M007;Autres services personnels;2022;172
+M007;Autres services personnels;2023;157
+M008;Autres services spécialisés, scientifiques et techniques;2019;145
+M008;Autres services spécialisés, scientifiques et techniques;2020;132
+M008;Autres services spécialisés, scientifiques et techniques;2021;126
+M008;Autres services spécialisés, scientifiques et techniques;2022;123
+M008;Autres services spécialisés, scientifiques et techniques;2023;110
+M009;Bois, liège (hors meubles) / Vannerie, sparterie;2019;282
+M009;Bois, liège (hors meubles) / Vannerie, sparterie;2020;284
+M009;Bois, liège (hors meubles) / Vannerie, sparterie;2021;286
+M009;Bois, liège (hors meubles) / Vannerie, sparterie;2022;228
+M009;Bois, liège (hors meubles) / Vannerie, sparterie;2023;205
+M010;Cinéma, TV, musique, enregistrement / Programmation, diffusion;2019;172
+M010;Cinéma, TV, musique, enregistrement / Programmation, diffusion;2020;164
+M010;Cinéma, TV, musique, enregistrement / Programmation, diffusion;2021;171
+M010;Cinéma, TV, musique, enregistrement / Programmation, diffusion;2022;175
+M010;Cinéma, TV, musique, enregistrement / Programmation, diffusion;2023;156
+M011;Commerce de détail (hors automobiles et motocycles);2019;145
+M011;Commerce de détail (hors automobiles et motocycles);2020;132
+M011;Commerce de détail (hors automobiles et motocycles);2021;126
+M011;Commerce de détail (hors automobiles et motocycles);2022;123
+M011;Commerce de détail (hors automobiles et motocycles);2023;110
+M012;Commerce de gros (hors automobiles et motocycles);2019;171
+M012;Commerce de gros (hors automobiles et motocycles);2020;157
+M012;Commerce de gros (hors automobiles et motocycles);2021;167
+M012;Commerce de gros (hors automobiles et motocycles);2022;150
+M012;Commerce de gros (hors automobiles et motocycles);2023;146
+M013;Constructions et travaux de construction;2019;296
+M013;Constructions et travaux de construction;2020;286
+M013;Constructions et travaux de construction;2021;296
+M013;Constructions et travaux de construction;2022;276
+M013;Constructions et travaux de construction;2023;245
+M014;Edition;2019;106
+M014;Edition;2020;97
+M014;Edition;2021;99
+M014;Edition;2022;104
+M014;Edition;2023;96
+M015;Entreposage et services auxiliaires des transports;2019;198
+M015;Entreposage et services auxiliaires des transports;2020;140
+M015;Entreposage et services auxiliaires des transports;2021;130
+M015;Entreposage et services auxiliaires des transports;2022;131
+M015;Entreposage et services auxiliaires des transports;2023;147
+M016;Machines et équipements;2019;326
+M016;Machines et équipements;2020;317
+M016;Machines et équipements;2021;330
+M016;Machines et équipements;2022;302
+M016;Machines et équipements;2023;273
+M017;Meubles;2019;262
+M017;Meubles;2020;263
+M017;Meubles;2021;270
+M017;Meubles;2022;261
+M017;Meubles;2023;231
+M018;Papier et carton;2019;475
+M018;Papier et carton;2020;462
+M018;Papier et carton;2021;477
+M018;Papier et carton;2022;405
+M018;Papier et carton;2023;357
+M019;Produits chimiques;2019;780
+M019;Produits chimiques;2020;767
+M019;Produits chimiques;2021;759
+M019;Produits chimiques;2022;617
+M019;Produits chimiques;2023;603
+M020;Produits de l'agriculture et de la chasse;2019;1727
+M020;Produits de l'agriculture et de la chasse;2020;1717
+M020;Produits de l'agriculture et de la chasse;2021;1544
+M020;Produits de l'agriculture et de la chasse;2022;1267
+M020;Produits de l'agriculture et de la chasse;2023;1208
+M021;Produits textiles, habillement, cuir;2019;354
+M021;Produits textiles, habillement, cuir;2020;320
+M021;Produits textiles, habillement, cuir;2021;312
+M021;Produits textiles, habillement, cuir;2022;317
+M021;Produits textiles, habillement, cuir;2023;271
+M022;Produits de la pêche et de l'aquaculture;2019;688
+M022;Produits de la pêche et de l'aquaculture;2020;760
+M022;Produits de la pêche et de l'aquaculture;2021;757
+M022;Produits de la pêche et de l'aquaculture;2022;720
+M022;Produits de la pêche et de l'aquaculture;2023;693
+M023;Produits des industries alimentaires, boissons, tabac;2019;705
+M023;Produits des industries alimentaires, boissons, tabac;2020;689
+M023;Produits des industries alimentaires, boissons, tabac;2021;657
+M023;Produits des industries alimentaires, boissons, tabac;2022;584
+M023;Produits des industries alimentaires, boissons, tabac;2023;540
+M024;Produits en caoutchouc et en plastique;2019;396
+M024;Produits en caoutchouc et en plastique;2020;395
+M024;Produits en caoutchouc et en plastique;2021;405
+M024;Produits en caoutchouc et en plastique;2022;382
+M024;Produits en caoutchouc et en plastique;2023;312
+M025;Produits informatiques, électroniques et optiques;2019;262
+M025;Produits informatiques, électroniques et optiques;2020;248
+M025;Produits informatiques, électroniques et optiques;2021;246
+M025;Produits informatiques, électroniques et optiques;2022;238
+M025;Produits informatiques, électroniques et optiques;2023;216
+M026;Produits métalliques (hors machines et équipements);2019;365
+M026;Produits métalliques (hors machines et équipements);2020;366
+M026;Produits métalliques (hors machines et équipements);2021;381
+M026;Produits métalliques (hors machines et équipements);2022;345
+M026;Produits métalliques (hors machines et équipements);2023;317
+M027;Produits métallurgiques;2019;1428
+M027;Produits métallurgiques;2020;1394
+M027;Produits métallurgiques;2021;1295
+M027;Produits métallurgiques;2022;934
+M027;Produits métallurgiques;2023;990
+M028;Produits pharmaceutiques;2019;219
+M028;Produits pharmaceutiques;2020;215
+M028;Produits pharmaceutiques;2021;211
+M028;Produits pharmaceutiques;2022;208
+M028;Produits pharmaceutiques;2023;194
+M029;Produits sylvicoles et services annexes;2019;273
+M029;Produits sylvicoles et services annexes;2020;289
+M029;Produits sylvicoles et services annexes;2021;260
+M029;Produits sylvicoles et services annexes;2022;211
+M029;Produits sylvicoles et services annexes;2023;205
+M030;Programmation, conseil IT / Services d'information;2019;79
+M030;Programmation, conseil IT / Services d'information;2020;74
+M030;Programmation, conseil IT / Services d'information;2021;78
+M030;Programmation, conseil IT / Services d'information;2022;79
+M030;Programmation, conseil IT / Services d'information;2023;75
+M031;Services annexes à l'agriculture et à la chasse;2019;1727
+M031;Services annexes à l'agriculture et à la chasse;2020;1717
+M031;Services annexes à l'agriculture et à la chasse;2021;1544
+M031;Services annexes à l'agriculture et à la chasse;2022;1267
+M031;Services annexes à l'agriculture et à la chasse;2023;1208
+M032;Services auxiliaires aux services financiers et assurances;2019;89
+M032;Services auxiliaires aux services financiers et assurances;2020;83
+M032;Services auxiliaires aux services financiers et assurances;2021;82
+M032;Services auxiliaires aux services financiers et assurances;2022;78
+M032;Services auxiliaires aux services financiers et assurances;2023;73
+M033;Administration publique, défense, sécurité sociale;2019;96
+M033;Administration publique, défense, sécurité sociale;2020;91
+M033;Administration publique, défense, sécurité sociale;2021;96
+M033;Administration publique, défense, sécurité sociale;2022;90
+M033;Administration publique, défense, sécurité sociale;2023;88
+M034;Architecture, ingénierie, contrôle et analyses techniques;2019;106
+M034;Architecture, ingénierie, contrôle et analyses techniques;2020;103
+M034;Architecture, ingénierie, contrôle et analyses techniques;2021;110
+M034;Architecture, ingénierie, contrôle et analyses techniques;2022;110
+M034;Architecture, ingénierie, contrôle et analyses techniques;2023;102
+M035;Hébergement et restauration;2019;268
+M035;Hébergement et restauration;2020;299
+M035;Hébergement et restauration;2021;292
+M035;Hébergement et restauration;2022;276
+M035;Hébergement et restauration;2023;250
+M036;Enseignement;2019;84
+M036;Enseignement;2020;73
+M036;Enseignement;2021;80
+M036;Enseignement;2022;75
+M036;Enseignement;2023;66
+M037;Poste et courrier;2019;116
+M037;Poste et courrier;2020;115
+M037;Poste et courrier;2021;128
+M037;Poste et courrier;2022;122
+M037;Poste et courrier;2023;112
+M038;Publicité et études de marché;2019;130
+M038;Publicité et études de marché;2020;117
+M038;Publicité et études de marché;2021;120
+M038;Publicité et études de marché;2022;122
+M038;Publicité et études de marché;2023;113
+M039;Recherche et développement scientifique;2019;90
+M039;Recherche et développement scientifique;2020;79
+M039;Recherche et développement scientifique;2021;87
+M039;Recherche et développement scientifique;2022;83
+M039;Recherche et développement scientifique;2023;78
+M040;Réparation d'ordinateurs et de biens personnels;2019;190
+M040;Réparation d'ordinateurs et de biens personnels;2020;173
+M040;Réparation d'ordinateurs et de biens personnels;2021;172
+M040;Réparation d'ordinateurs et de biens personnels;2022;169
+M040;Réparation d'ordinateurs et de biens personnels;2023;158
+M041;Réparation et installation de machines et équipements;2019;234
+M041;Réparation et installation de machines et équipements;2020;216
+M041;Réparation et installation de machines et équipements;2021;226
+M041;Réparation et installation de machines et équipements;2022;222
+M041;Réparation et installation de machines et équipements;2023;196
+M042;Santé humaine;2019;91
+M042;Santé humaine;2020;93
+M042;Santé humaine;2021;90
+M042;Santé humaine;2022;87
+M042;Santé humaine;2023;82
+M043;Services de soutien à la pêche;2019;688
+M043;Services de soutien à la pêche;2020;760
+M043;Services de soutien à la pêche;2021;757
+M043;Services de soutien à la pêche;2022;720
+M043;Services de soutien à la pêche;2023;693
+M044;Télécommunications;2019;125
+M044;Télécommunications;2020;124
+M044;Télécommunications;2021;131
+M044;Télécommunications;2022;140
+M044;Télécommunications;2023;136
+M045;Ménages employeurs / biens auto-produits;2019;8
+M045;Ménages employeurs / biens auto-produits;2020;9
+M045;Ménages employeurs / biens auto-produits;2021;7
+M045;Ménages employeurs / biens auto-produits;2022;7
+M045;Ménages employeurs / biens auto-produits;2023;6
+M046;Services financiers (hors assurances);2019;69
+M046;Services financiers (hors assurances);2020;61
+M046;Services financiers (hors assurances);2021;63
+M046;Services financiers (hors assurances);2022;61
+M046;Services financiers (hors assurances);2023;70
+M047;Organisations associatives;2019;118
+M047;Organisations associatives;2020;107
+M047;Organisations associatives;2021;111
+M047;Organisations associatives;2022;108
+M047;Organisations associatives;2023;92
+M048;Services immobiliers;2019;32
+M048;Services immobiliers;2020;29
+M048;Services immobiliers;2021;31
+M048;Services immobiliers;2022;29
+M048;Services immobiliers;2023;21
+M049;Juridique, comptable, sièges sociaux, conseil de gestion;2019;72
+M049;Juridique, comptable, sièges sociaux, conseil de gestion;2020;66
+M049;Juridique, comptable, sièges sociaux, conseil de gestion;2021;68
+M049;Juridique, comptable, sièges sociaux, conseil de gestion;2022;72
+M049;Juridique, comptable, sièges sociaux, conseil de gestion;2023;67
+M050;Services liés à l'emploi;2019;44
+M050;Services liés à l'emploi;2020;45
+M050;Services liés à l'emploi;2021;47
+M050;Services liés à l'emploi;2022;45
+M050;Services liés à l'emploi;2023;41
+M051;Services sportifs, récréatifs et de loisirs;2019;213
+M051;Services sportifs, récréatifs et de loisirs;2020;211
+M051;Services sportifs, récréatifs et de loisirs;2021;224
+M051;Services sportifs, récréatifs et de loisirs;2022;210
+M051;Services sportifs, récréatifs et de loisirs;2023;191
+M052;Services vétérinaires;2019;145
+M052;Services vétérinaires;2020;132
+M052;Services vétérinaires;2021;126
+M052;Services vétérinaires;2022;123
+M052;Services vétérinaires;2023;110
+M053;Transport par eau;2019;2148
+M053;Transport par eau;2020;1936
+M053;Transport par eau;2021;1038
+M053;Transport par eau;2022;748
+M053;Transport par eau;2023;1247
+M054;Transports aériens;2019;1333
+M054;Transports aériens;2020;1312
+M054;Transports aériens;2021;1152
+M054;Transports aériens;2022;947
+M054;Transports aériens;2023;914
+M055;Transports terrestres et par conduites;2019;381
+M055;Transports terrestres et par conduites;2020;352
+M055;Transports terrestres et par conduites;2021;374
+M055;Transports terrestres et par conduites;2022;343
+M055;Transports terrestres et par conduites;2023;319
+M056;Travaux d'impression et de reproduction;2019;252
+M056;Travaux d'impression et de reproduction;2020;264
+M056;Travaux d'impression et de reproduction;2021;266
+M056;Travaux d'impression et de reproduction;2022;256
+M056;Travaux d'impression et de reproduction;2023;210

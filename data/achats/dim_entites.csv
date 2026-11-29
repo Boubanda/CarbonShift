@@ -1,0 +1,9 @@
+id_entite;entite;pays;metier
+E01;Siège & services partagés;France;Corporate
+E02;Production nucléaire;France;Production
+E03;Production hydraulique;France;Production
+E04;Énergies renouvelables;France;Production
+E05;Réseaux de distribution;France;Réseaux
+E06;Commercialisation;France;Commerce
+E07;Filiale Royaume-Uni;Royaume-Uni;International
+E08;Filiale Italie;Italie;International

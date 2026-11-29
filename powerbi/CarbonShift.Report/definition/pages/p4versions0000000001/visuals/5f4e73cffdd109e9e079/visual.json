@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5f4e73cffdd109e9e079",
+  "position": {
+    "x": 950,
+    "y": 350,
+    "z": 6000,
+    "height": 710,
+    "width": 940,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "historique_facteurs_monetaires"
+                    }
+                  },
+                  "Property": "annee_ref_euro"
+                }
+              },
+              "queryRef": "historique_facteurs_monetaires.annee_ref_euro",
+              "nativeQueryRef": "annee_ref_euro",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "historique_facteurs_monetaires"
+                    }
+                  },
+                  "Property": "categorie_naf"
+                }
+              },
+              "queryRef": "historique_facteurs_monetaires.categorie_naf",
+              "nativeQueryRef": "categorie_naf",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "historique_facteurs_monetaires"
+                        }
+                      },
+                      "Property": "fe_kgco2e_par_keur"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(historique_facteurs_monetaires.fe_kgco2e_par_keur)",
+              "nativeQueryRef": "Sum of fe_kgco2e_par_keur"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Historique des ratios ADEME (kgCO2e/k€)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
